@@ -1,0 +1,92 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://GameFont.ttf" type="DynamicFontData" id=1]
+[ext_resource path="res://ExitButton.tscn" type="PackedScene" id=2]
+[ext_resource path="res://MainMenuButton.tscn" type="PackedScene" id=3]
+[ext_resource path="res://DogSpriteSheet.png" type="Texture" id=4]
+[ext_resource path="res://WinScene.gd" type="Script" id=5]
+
+[sub_resource type="DynamicFont" id=1]
+font_data = ExtResource( 1 )
+
+[sub_resource type="Animation" id=2]
+resource_name = "New Anim"
+length = 0.8
+loop = true
+step = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath("Control/DogWinAnim:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2, 0.4, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 1,
+"values": [ 1, 2, 1, 0 ]
+}
+
+[node name="WinScene" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.188235, 0.203922, 0.231373, 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+margin_left = 160.0
+margin_top = 71.0
+margin_right = 320.0
+margin_bottom = 199.0
+custom_constants/separation = 24
+alignment = 1
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+margin_right = 160.0
+margin_bottom = 16.0
+custom_fonts/font = SubResource( 1 )
+text = "YOU WON!!!"
+
+[node name="Control" type="Control" parent="CenterContainer/VBoxContainer"]
+margin_top = 40.0
+margin_right = 160.0
+margin_bottom = 40.0
+
+[node name="DogWinAnim" type="Sprite" parent="CenterContainer/VBoxContainer/Control"]
+position = Vector2( 55.0721, -39.9965 )
+texture = ExtResource( 4 )
+vframes = 3
+hframes = 3
+frame = 1
+
+[node name="MainMenuButton" parent="CenterContainer/VBoxContainer" instance=ExtResource( 3 )]
+margin_left = 6.0
+margin_top = 64.0
+margin_right = 154.0
+margin_bottom = 84.0
+
+[node name="ExitButton" parent="CenterContainer/VBoxContainer" instance=ExtResource( 2 )]
+margin_left = 46.0
+margin_top = 108.0
+margin_right = 114.0
+margin_bottom = 128.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CenterContainer/VBoxContainer"]
+"anims/New Anim" = SubResource( 2 )
